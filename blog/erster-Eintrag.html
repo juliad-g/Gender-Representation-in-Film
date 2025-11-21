@@ -16,151 +16,210 @@
         .then(html => document.getElementById("header-placeholder").innerHTML = html);
         </script>
     <main>
-        <h1>Erster Blogeintrag</h1>
-            <a href="erster-Eintrag.md" target="_blank" class="btn btn-outline-primary">Erster Blogeintrag (Markdown anzeigen)</a>
-
-        <h2>Gender Representation in Film Criticism</h2>
-
-    <h3>🔍 Forschungsüberblick</h3>
-    <p>Dieses Projekt untersucht, ob sich sprachliche Muster in professionellen Filmkritiken je nach <strong>Bechdel-Test-Status</strong> unterscheiden. Der Bechdel-Test (1985) bewertet Filme anhand von drei minimalistischen Kriterien weiblicher Repräsentation:</p>
-
-    <ol>
-        <li>Mindestens zwei benannte weibliche Charaktere</li>
-        <li>Diese sprechen miteinander</li>
-        <li>Über etwas anderes als einen Mann</li>
-    </ol>
-
-    <p>Der Test sagt wenig über filmische Qualität oder komplexe feministische Darstellungen aus – ist aber ein wirksamer Indikator für strukturelle Sichtbarkeitsprobleme.</p>
-
-    <hr>
-
-    <h3>🧩 Datenbasis</h3>
-    <table>
-        <tr>
-        <th>Kategorie</th>
-        <th>Beschreibung</th>
-        </tr>
-        <tr>
-        <td><strong>Format</strong></td>
-        <td>Film-Metadaten (Titel, Jahr, Genre, Bechdel-Status) + Review-Texte (Rotten Tomatoes Critics Consensus)</td>
-        </tr>
-        <tr>
-        <td><strong>Quellen</strong></td>
-        <td>Bechdel Test Database → Filmauswahl<br>Rotten Tomatoes → Reviews</td>
-        </tr>
-        <tr>
-        <td><strong>Zeitraum</strong></td>
-        <td>2010–2023</td>
-        </tr>
-        <tr>
-        <td><strong>Umfang</strong></td>
-        <td>40 Filme: 20 <strong>Pass</strong> / 20 <strong>Fail</strong></td>
-        </tr>
-        <tr>
-        <td><strong>Datenhaltung</strong></td>
-        <td>Strukturierte Google Sheets-Tabellen</td>
-        </tr>
-    </table>
-
-    <p><strong>Aufbereitungsbedarf:</strong></p>
-    <ul>
-        <li>Zusammenführung der Metadaten</li>
-        <li>LLM-gestützte thematische Kategorisierung der Reviews</li>
-        <li>Quantitative & qualitative Auswertung</li>
-    </ul>
-
-    <hr>
-
-    <h3>🎥 Projektkontext</h3>
-    <table>
-        <tr>
-        <th>Forschungsfeld</th>
-        <th>Relevanz</th>
-        </tr>
-        <tr>
-        <td>Digital Humanities</td>
-        <td>Anwendung computergestützter Textanalyse</td>
-        </tr>
-        <tr>
-        <td>Feminist Film Studies</td>
-        <td>Medieninduzierter Gender Bias</td>
-        </tr>
-        <tr>
-        <td>Natural Language Processing</td>
-        <td>Automatisierte Erkennung von Framing-Strategien</td>
-        </tr>
-    </table>
-
-    <p>Das Projekt knüpft an Forschung zu <strong>Media Framing, Stereotypisierung und Gendered Value Attribution</strong> in Kulturkritik an. Moderne Large Language Models (LLMs) ermöglichen die <strong>Skalierung</strong> solcher Analysen über zahlreiche Texte – dennoch mit Vorsicht, da diese Modelle selbst historisch gewachsene Bias reproduzieren können.</p>
-
-    <hr>
-
-    <h3>❓ Forschungsfrage</h3>
-    <blockquote>
-        <strong>Unterscheidet sich die sprachliche Rahmung von Filmen in professionellen Reviews je nach Bechdel-Test-Status?</strong><br><br>
-        Hypothese: <br>
-        - <strong>Bechdel-Pass-Reviews</strong> fokussieren verstärkt Charakterentwicklung, Schauspiel und narrative Tiefe<br>
-        - <strong>Bechdel-Fail-Reviews</strong> betonen häufiger Action, visuelle Effekte und technische Aspekte
-    </blockquote>
-
-    <p>Diese Hypothesen orientieren sich an bestehenden Studien zur <strong>Genderkodierung kritischer Bewertungssprache</strong>.</p>
-
-    <hr>
-
-    <h3>🛠️ Geplanter Analyseansatz</h3>
-    <p><strong>Datenvorbereitung</strong></p>
-    <ul>
-        <li>Zusammenführung aller Filmdaten in Google Sheets → Spalten: <em>Titel | Jahr | Status | Genre | Review-Text</em></li>
-    </ul>
-
-    <p><strong>LLM-Supported Coding</strong></p>
-    <ul>
-        <li>LLM-Kategorisierung der Review-Texte in Bezug auf:
+        <h1 id="bechdel-test-film-review-language">Bechdel Test &amp; Film Review Language</h1>
+        <h2 id="gender-representation-in-film-criticism">Gender Representation in Film
+            Criticism</h2>
+        <h3 id="forschungs-berblick">Forschungsüberblick</h3>
+        <p>Dieses Projekt untersucht, ob sich sprachliche Muster in professionellen Filmkritiken
+            systematisch nach <strong>Bechdel-Test-Status</strong> unterscheiden. Der Bechdel-Test
+            (1985) prüft Filme anhand drei einfacher Kriterien:</p>
+        <ol>
+            <li>Mindestens zwei benannte weibliche Charaktere </li>
+            <li>Diese führen ein Gespräch miteinander </li>
+            <li>Das Gespräch dreht sich nicht um einen Mann </li>
+        </ol>
+        <p>Obwohl der Test keine Aussagen über filmische Qualität oder komplexe feministische
+            Darstellung trifft, bietet er einen klaren Indikator für strukturelle
+            Sichtbarkeitsprobleme weiblicher Figuren in Medien.</p>
+        <hr>
+        <h3 id="datenbasis">Datenbasis</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Kategorie</th>
+                    <th>Beschreibung</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <strong>Format</strong>
+                    </td>
+                    <td>Film-Metadaten (Titel, Jahr, Genre, Bechdel-Status) + Review-Texte (Rotten
+                        Tomatoes Critics Consensus)</td>
+                </tr>
+                <tr>
+                    <td>
+                        <strong>Quellen</strong>
+                    </td>
+                    <td>Bechdel Test Database → Filmauswahl<br>Rotten Tomatoes → Kritiken</td>
+                </tr>
+                <tr>
+                    <td>
+                        <strong>Zeitraum</strong>
+                    </td>
+                    <td>2010–2023</td>
+                </tr>
+                <tr>
+                    <td>
+                        <strong>Umfang</strong>
+                    </td>
+                    <td>40 Filme: 20 <strong>Pass</strong> / 20 <strong>Fail</strong></td>
+                </tr>
+                <tr>
+                    <td>
+                        <strong>Datenhaltung</strong>
+                    </td>
+                    <td>Strukturierte Google Sheets-Tabellen</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>
+            <strong>Aufbereitungsbedarf:</strong>
+        </p>
         <ul>
-            <li>Fokus: <em>Charakter, Handlung, Action/Visuals, Romantik</em></li>
-            <li>Tonalität: <em>positiv/negativ</em></li>
-            <li>Geschlechterdarstellung</li>
+            <li>Konsolidierung der Metadaten </li>
+            <li>LLM-gestützte thematische Kategorisierung der Review-Texte </li>
+            <li>Quantitative und qualitative Auswertung</li>
         </ul>
-        </li>
-    </ul>
-
-    <p><strong>Textanalytische Verfahren</strong></p>
-    <ul>
-        <li>Keyword- und Topic-Analysen</li>
-        <li>Sentiment & Framing</li>
-        <li>Vergleich Pass vs. Fail</li>
-    </ul>
-
-    <hr>
-
-    <h3>⚠️ Limitationen (ehrlich & transparent)</h3>
-    <table>
-        <tr>
-        <th>Risiko</th>
-        <th>Kommentar</th>
-        </tr>
-        <tr>
-        <td><strong>Kleines Sample (n=40)</strong></td>
-        <td>eingeschränkte Aussagekraft & Generalisierbarkeit</td>
-        </tr>
-        <tr>
-        <td><strong>Platform Bias</strong></td>
-        <td>Rotten Tomatoes repräsentiert v. a. anglophone Mainstream-Kritik</td>
-        </tr>
-        <tr>
-        <td><strong>LLM Bias</strong></td>
-        <td>Sprachmodelle erben bestehende Diskriminierungsstrukturen</td>
-        </tr>
-        <tr>
-        <td><strong>Normativität des Bechdel-Tests</strong></td>
-        <td>Minimalmaß, misst nicht Qualität feministischer Darstellung</td>
-        </tr>
-    </table>
-
-    <hr>
-
-    <h3>📌 Zwischenfazit</h3>
-    <p>Dieses Digital-Humanities-Projekt demonstriert, wie <strong>computergestützte Analyse</strong> historische <strong>Gender-Bias</strong> in professioneller Filmkritik sichtbar machen kann – und eröffnet Perspektiven für skalierbare, reproduzierbare Studien feministisch-kultureller Repräsentation.</p>
+        <hr>
+        <h3 id="projektkontext">Projektkontext</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Forschungsfeld</th>
+                    <th>Relevanz</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Digital Humanities</td>
+                    <td>Computergestützte Textanalyse eröffnet neue Perspektiven auf kulturelle
+                        Inhalte</td>
+                </tr>
+                <tr>
+                    <td>Feminist Film Studies</td>
+                    <td>Untersuchung von Gender-Bias in Medienkritik</td>
+                </tr>
+                <tr>
+                    <td>Natural Language Processing</td>
+                    <td>Automatisierte Analyse von Framing-Strategien</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>Das Projekt knüpft an Forschung zu <strong>Media Framing, Stereotypisierung und Gendered
+                Value Attribution</strong> an. Moderne LLMs ermöglichen die <strong>Skalierung
+                solcher Analysen</strong>, erfordern jedoch kritische Reflexion, da sie bestehende
+            sprachliche Bias reproduzieren können.</p>
+        <hr>
+        <h3 id="forschungsfrage">Forschungsfrage</h3>
+        <blockquote>
+            <p>
+                <strong>Unterscheidet sich die sprachliche Rahmung von Filmen in professionellen
+                    Reviews je nach Bechdel-Test-Status?</strong>
+            </p>
+        </blockquote>
+        <p>
+            <strong>Hypothese:</strong>
+        </p>
+        <ul>
+            <li><strong>Bechdel-Pass-Reviews</strong> legen stärker den Fokus auf
+                Charakterentwicklung, Schauspiel und narrative Tiefe </li>
+            <li><strong>Bechdel-Fail-Reviews</strong> betonen häufiger Action, visuelle Effekte und
+                technische Aspekte </li>
+        </ul>
+        <p>Die Annahmen orientieren sich an Studien zur <strong>Genderkodierung in
+                Bewertungssprache</strong>.</p>
+        <hr>
+        <h3 id="geplanter-analyseansatz">Geplanter Analyseansatz</h3>
+        <p>
+            <strong>Datenvorbereitung</strong>
+        </p>
+        <ul>
+            <li>Konsolidierung aller Filmdaten in Google Sheets<br>→ Spalten: <em>Titel | Jahr |
+                    Status | Genre | Review-Text</em></li>
+        </ul>
+        <p>
+            <strong>LLM-gestützte Codierung</strong>
+        </p>
+        <ul>
+            <li>Kategorisierung nach:<ul>
+                    <li>Fokus: <em>Charakter</em>, <em>Handlung</em>, <em>Action/Visuals</em>,
+                            <em>Romantik</em>
+                    </li>
+                    <li>Tonalität: <em>positiv / negativ</em>
+                    </li>
+                    <li>Darstellung von Geschlechterrollen</li>
+                </ul>
+            </li>
+        </ul>
+        <p>
+            <strong>Textanalytische Verfahren</strong>
+        </p>
+        <ul>
+            <li>Keyword- und Topic-Analysen </li>
+            <li>Sentiment- und Framing-Analysen </li>
+            <li>Vergleich Bechdel-Pass vs. Bechdel-Fail</li>
+        </ul>
+        <hr>
+        <h3 id="limitationen">Limitationen</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Risiko</th>
+                    <th>Kommentar</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <strong>Kleines Sample (n=40)</strong>
+                    </td>
+                    <td>Eingeschränkte Generalisierbarkeit</td>
+                </tr>
+                <tr>
+                    <td>
+                        <strong>Platform Bias</strong>
+                    </td>
+                    <td>Rotten Tomatoes repräsentiert primär anglophone Mainstream-Kritik</td>
+                </tr>
+                <tr>
+                    <td>
+                        <strong>LLM Bias</strong>
+                    </td>
+                    <td>Sprachmodelle können historische Diskriminierungsstrukturen
+                        reproduzieren</td>
+                </tr>
+                <tr>
+                    <td>
+                        <strong>Bechdel-Test-Normativität</strong>
+                    </td>
+                    <td>Misst nur ein Minimalmaß weiblicher Präsenz, nicht Qualität feministischer
+                        Darstellung</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>Diese Einschränkungen werden transparent diskutiert und in der Methodik reflektiert.</p>
+        <hr>
+        <h3 id="zwischenfazit">Zwischenfazit</h3>
+        <p>Die computergestützte Analyse macht historische <strong>Gender-Bias</strong> in
+            professioneller Filmkritik sichtbar und eröffnet Perspektiven für <strong>skalierbare,
+                reproduzierbare Studien</strong> zur feministischen Medienforschung. Sie zeigt, dass
+            schon minimale strukturelle Kriterien wie der Bechdel-Test wertvolle Hinweise auf
+            tiefere sprachliche Muster liefern können.</p>
+        <hr>
+        <p>
+            <strong>Zitiervorschlag (APA):</strong>
+        </p>
+        <p>Dobesberger, J. (2025, November). <em>Gender Representation in Film Criticism.</em>
+            <a href="https://dhcraft.org/excellence/blog/System1-42/"
+                >https://dhcraft.org/excellence/blog/System1-42/</a></p>
+        <hr>
+        <p>
+            <em>Autorin: [Julia Dobesberger]</em>
+            <br>
+            <em>Stand: November 2025</em>
+        </p>
     </main>
     <div id="footer-placeholder"></div>
 
