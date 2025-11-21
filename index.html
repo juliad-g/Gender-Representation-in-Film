@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forschungsblog: Gender Representation in Film</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkfj9c5lJl1O5Xv6yXjHj+Q0LJ8F6dF4Ml4zX1yrUZiM+/w1dU0H6df7W0x0p/1H" crossorigin="anonymous">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+        <script>
+        fetch("/header.html")
+        .then(res => res.text())
+        .then(html => document.getElementById("header-placeholder").innerHTML = html);
+        </script>
+    <main>
+            <section class="blog-posts">
+                <h2>Blog-Einträge</h2>
+                
+                <a href="/blog/erster-Eintrag.html" class="post-card">
+                    <article>
+                        <span class="post-date">November 2025</span>
+                        <h3>Gender Representation in Film Criticism</h3>
+                        <p>Forschungsüberblick, Datenbasis und methodischer Ansatz – der erste Eintrag stellt das Projekt vor und formuliert die zentrale Forschungsfrage.</p>
+                    </article>
+                </a>
+
+                <a href="/blog/zweiter-Eintrag.html" class="post-card">
+                    <article>
+                        <span class="post-date">Dezember 2025</span>
+                        <h3>Erste Ergebnisse der LLM-Analyse</h3>
+                        <p>Welche Muster zeigen sich in den Reviews? Ein Blick auf die ersten Kategorisierungen und überraschende Erkenntnisse.</p>
+                    </article>
+                </a>
+
+                <!-- Weitere Posts hier einfügen nach dem gleichen Schema -->
+            </section>
+
+            <section class="intro">
+                <h1>Über diesen Blog</h1>
+                <p>Dieser Forschungsblog dokumentiert mein Projekt zur Analyse von Gender-Repräsentation in Filmkritiken. Ich untersuche, ob sich sprachliche Muster in professionellen Reviews systematisch unterscheiden – je nachdem, ob Filme den Bechdel-Test bestehen oder nicht.</p>
+                    <p>Der <strong>Bechdel-Test</strong> aus dem Jahr 1985 stellt drei simple Fragen an jeden Film:</p>
+                    <ol class="mb-3">
+                        <li>Gibt es mindestens zwei benannte weibliche Charaktere?</li>
+                        <li>Sprechen sie miteinander?</li>
+                        <li>Über etwas anderes als einen Mann?</li>
+                    </ol>
+                <p>Klingt einfach? Ist es auch – und trotzdem fallen erstaunlich viele Blockbuster durch! 🤯</p>
+                <h2 class="mb-3">🔍 Die große Frage</h2>
+                <p class="fs-5"><em>Schreiben professionelle Filmkritiker:innen unterschiedlich über Filme, je nachdem ob sie den Bechdel-Test bestehen oder nicht?</em></p>
+                <p>Fokussieren sich Reviews von Bechdel-Pass-Filmen mehr auf <strong>Charakterentwicklung und Dialoge</strong>, während Fail-Film-Reviews eher <strong>Action, Explosionen und visuelle Effekte</strong> in den Vordergrund stellen?</p>
+            </section>
+        </main>
+
+    <div id="footer-placeholder"></div>
+
+        <script>
+        fetch("/footer.html")
+        .then(res => res.text())
+        .then(html => document.getElementById("footer-placeholder").innerHTML = html);
+        </script>
+</body>
+</html>

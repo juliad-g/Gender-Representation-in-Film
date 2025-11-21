@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forschungsblog: Gender Representation in Film</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkfj9c5lJl1O5Xv6yXjHj+Q0LJ8F6dF4Ml4zX1yrUZiM+/w1dU0H6df7W0x0p/1H" crossorigin="anonymous">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+        <script>
+        fetch("../header.html")
+        .then(res => res.text())
+        .then(html => document.getElementById("header-placeholder").innerHTML = html);
+        </script>
+    <main class="container my-5">
+        <section class="hero-section mb-5">
+            <h1 class="display-4 mb-4">Bechdel Test & Film Review Language</h1>
+            <p class="lead">Wenn Filmkritiker:innen über Filme schreiben – reden sie dann anders über Filme mit starken weiblichen Charakteren?</p>
+        </section>
+
+        <section class="content-section mb-5">
+    <div class="row align-items-center">
+    <div class="col-lg-12">
+        <h2 class="mb-3 text-center">🎬 Ein Beispiel?</h2>
+        <p class="mb-4 text-center fs-5">Um sich das alles vorzustellen – hier zwei Filme, einmal Pass, einmal Fail!</p>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped mt-4">
+                <thead>
+                    <tr>
+                        <th class="bg-success text-white text-center fs-5">✓ PASS</th>
+                        <th class="bg-danger text-white text-center fs-5">✗ FAIL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="align-top">
+                            <div class="text-center mb-3">
+                                <img src="/img/Thunderbolts.png" alt="Thunderbolts Movie Poster" class="img-fluid rounded shadow" style="max-height: 250px; object-fit: cover;">
+                            </div>
+                            <h5 class="text-success mb-2 fw-bold">
+                                <a href="../films/pass/thunderbolts.html" class="text-success text-decoration-none">Thunderbolts* (2025)</a>
+                            </h5>                              
+                            <p class="mb-2 fw-bold">Warum Pass?</p>
+                            <ul class="mb-0">
+                                <li><strong>Yelena Belova</strong> und <strong>Ava Starr</strong> sprechen miteinander</li>
+                                <li>Über ihre <strong>Mission und Vergangenheit</strong></li>
+                                <li>Nicht über männliche Charaktere</li>
+                            </ul>
+                        </td>
+                        <td class="align-top">
+                            <div class="text-center mb-3">
+                                <img src="/img/SnowWhite.png" alt="Snow White and the Huntsman Movie Poster" class="img-fluid rounded shadow" style="max-height: 250px; object-fit: cover;">
+                            </div>
+                            <h6 class="text-danger mb-2 fw-bold">
+                                <a href="../films/fail/snowwhite.html" class="text-danger text-decoration-none">Snow White and the Huntsman (2012)</a>
+                            </h6>
+                            <p class="mb-2 fw-bold">Warum Fail?</p>
+                            <ul class="mb-0">
+                                <li><strong>Snow White</strong> und die <strong>böse Königin</strong> haben keine Szene zusammen</li>
+                                <li>Königin Ravenna spricht hauptsächlich über den <strong>Huntsman</strong></li>
+                                <li>Keine bedeutende Konversation zwischen benannten weiblichen Charakteren</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+            <p class="text-muted mt-3 text-center">
+                <em>Quelle: <a href="https://bechdeltest.com" target="_blank" rel="noopener" class="text-decoration-none">bechdeltest.com</a></em>
+            </p>
+        </div>
+    </div>
+</section>
+                    
+
+    </main>
+    <div id="footer-placeholder"></div>
+
+        <script>
+        fetch("../footer.html")
+        .then(res => res.text())
+        .then(html => document.getElementById("footer-placeholder").innerHTML = html);
+        </script>
+</body>
+</html>
