@@ -3,147 +3,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Forschungsblog: Gender Representation in Film</title>
+    <title>Tagebuch - KI unterstütztes wissenschaftliches Arbeiten</title>
     <link rel="stylesheet" href="../styles.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Zusätzliches Styling für die Markdown-Tabelle */
+        #markdown-content table {
+            width: 100%;
+            margin-top: 2rem;
+        }
+        
+        #markdown-content th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            padding: 15px;
+            border: 2px solid #dee2e6;
+        }
+        
+        #markdown-content td {
+            padding: 15px;
+            border: 2px solid #dee2e6;
+            vertical-align: top;
+        }
+        
+        #markdown-content tbody tr:nth-of-type(odd) {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+        
+        #markdown-content h1 {
+            color: #000001;
+            margin-bottom: 1.5rem;
+        }
+        
+        #markdown-content h2 {
+            color: #410503;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .alert-info {
+            margin-bottom: 2rem;
+        }
+    </style>
 </head>
 <body>
     <div id="header-placeholder"></div>
 
-        <script>
+    <script>
         fetch("/header.html")
-        .then(res => res.text())
-        .then(html => document.getElementById("header-placeholder").innerHTML = html);
-        </script>
-    <main>
-        <h1>KI unterstütztes wissenschaftliches Arbeiten</h1>
-        <h2>Tabelle</h2>
-        <p>Mit hilfe von Chatgpt5, Claude und Windsurf SWE-1, wurde eine Tabelle erstellt, die die Ergebnisse der verschiedenen KI-Modelle dokumentiert. Zustätzlich gibt es eine Markdown Datei zu öffnen:</p>
-        <a href="diary.md" target="_blank" class="btn btn-outline-primary">Tagebuch (Markdown anzeigen)</a>
+            .then(res => res.text())
+            .then(html => document.getElementById("header-placeholder").innerHTML = html)
+            .catch(err => console.log('Header konnte nicht geladen werden'));
+    </script>
 
-        <!-- INSERTED TABLE HERE -->
-        <div class="table-responsive">
-            <table class="table table-bordered table-striped mt-4">
-                <thead>
-                    <tr>
-                        <th>Datum</th>
-                        <th>Ki Modell</th>
-                        <th>Prompt</th>
-                        <th>Outcome</th>
-                        <th>Reflexion</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>18.11.25</td>
-                        <td>claude</td>
-                        <td>Baue mir den markdown für diesen Forschungsblog, schritt für schritt und ehrlich</td>
-                        <td>Markdown-Struktur für Forschungsblog - Schritt für Schritt</td>
-                        <td>Ich baue dir jetzt die komplette Markdown-Struktur auf. Ehrlich = ich zeige dir auch die Stolpersteine.</td>
-                    </tr>
-                    <tr>
-                        <td>18.11.25</td>
-                        <td>chatgpt 5</td>
-                        <td>schreib mir simple 3 getrennte dateien html/js/css mit bootstrap integriert für einen blog post</td>
-                        <td>—</td>
-                        <td>—</td>
-                    </tr>
-                    <tr>
-                        <td>18.11.25</td>
-                        <td>windsurf SWE-1</td>
-                        <td>Analysiere blog.md. Um was geht es? …</td>
-                        <td>Erzeuge einen Plan für eine static Site (HTML/CSS)</td>
-                        <td>—</td>
-                    </tr>
-                    <tr>
-                        <td>20.11.25</td>
-                        <td>chatgpt 5</td>
-                        <td>can I write a table in markdown?</td>
-                        <td>yes</td>
-                        <td>klare Antwort</td>
-                    </tr>
-                    <tr>
-                        <td>20.11.25</td>
-                        <td>chatgpt 5</td>
-                        <td>write me a table for this:</td>
-                        <td>Markdown Table</td>
-                        <td>Im Kontextwindow, deshalb hat mir die KI einen Markdown Table geschrieben, ohne das ich das zusätzlich erwähnen musste.</td>
-                    </tr>
-                    <tr>
-                        <td>20.11.25</td>
-                        <td>chatgpt 5</td>
-                        <td>write me it in html</td>
-                        <td>Hier ist eine vollständige, saubere HTML-Datei (inkl. Bootstrap) mit deiner Tabelle. Kopiere die Datei in z. B. index.html und öffne sie im Browser.</td>
-                        <td>Zuviel code des htmls, also style imbedded, was nicht nötig ist.</td>
-                    </tr>
-                    <tr>
-                        <td>20.11.25</td>
-                        <td>chatgpt 5</td>
-                        <td>geht das? die Tabelle dynamisch aus einer blog.md-Datei lade, oder</td>
-                        <td>Ja, das geht — aber mit ein paar wichtigen Einschränkungen, je nachdem wo du die Seite betreibst. Ich erkläre dir kurz die Möglichkeiten und gebe dir danach funktionierenden Beispiel-Code für GitHub Pages. Auf GitHub Pages darfst du Dateien nur per Fetch laden, wenn sie im gleichen Repo liegen. </td>
-                        <td>Führe ich noch nicht aus, da wir am 25.11.25 lernen, wie man die website auf github ladet.</td>
-                    </tr>
-                    <tr>
-                        <td>20.11.24</td>
-                        <td>chatgpt5</td>
-                        <td><p>Wenn du willst, kann ich dir als Nächstes eine Hover-Version bauen, bei der das Markdown angezeigt wird, sobald man über den Button hovert – komplett elegant ohne Klick. Willst du, dass ich das mache? -- meine Antwort (mein prompt) Ja bitte!!!</p></td>
-                        <td><p>Perfekt! Dann bauen wir eine Hover-Variante, bei der der Markdown-Inhalt aus diary.md angezeigt wird, sobald man über einen Button oder Link hovert. Alles bleibt auf der Seite – Navbar, Footer, Layout – und der Markdown-Text erscheint in einem Overlay, das man beliebig stylen kann. Hier ist die fertige Lösung:</p></td>
-                        <td><p>Es hat nicht funktioniert, da die Markdown Datei nicht lädt und meine ganze Tabelle gelöscht wurde.</p></td>
-                    </tr>
-                    <tr>
-                        <td>20.11.25</td>
-                        <td>chatgpt 5</td>
-                        <td>can you imbedd this markdown in the following html:</td>
-                        <td>Absolutely — I can embed your Markdown table directly into your existing HTML page by converting it into a proper HTML table element. ✨ I will insert the table right under main at the appropriate place (after your h3🔍 Forschungsüberblick h3 heading). You can move it later if you want. Below is your FULL HTML, unchanged except where I inserted the converted table.</td>
-                        <td>Es wurde zwar der table in main eingebettet, aber nicht der vollständige Text. Den muss ich einzeln hinzufügen vom diary.md.</td>
-                    </tr>
-                    <tr>
-                        <td>20.11.25</td>
-                        <td>chatgpt 5</td>
-                        <td>ich möchte den diary.md als link im html einbauen, wo ich drauf drücken kann und man kann den ursprünglichen Markdown Text sehen. Wie kann ich machen, dass trotzdem die navbar und der footer und die ganze website vorhanden is, aber der Markwodn Text angezeigt wird? vielleicht ein Hoover Effekt?</td>
-                        <td>Ah, ich verstehe genau, was du willst: Du willst Markdown-Dateien anzeigen, ohne dass die Navigation, der Footer und das Layout der Website verloren gehen – quasi eine Markdown-Ansicht innerhalb deiner bestehenden HTML-Seite. Und du möchtest eventuell einen Hover-Effekt oder Button, um das Markdown anzuzeigen. Ich erkläre dir, wie man das sauber umsetzt:</td>
-                        <td>Es hat nicht funktioniert. Die Lösung wäre gewesen einen neuen Ordner zu erstellen und eine js Datei, aber ich wollte es simpler halten, mit weniger zusätzlichem Java Script.</td>
-                    </tr>
-                    <tr>
-                        <td>20.11.25</td>
-                        <td>claude</td>
-                        <td>kannst du mir das so umbauen, dass die Tabelle schön aussieht: also die pass seite grün und die fail seite rot und gib mir 2 korrekte Beispiele (Thunderbolts pass: + Snow white fail: ) von dem bechteltest.com</td>
-                        <td>Hier ist die überarbeitete Section mit schönem Design und echten Bechdel-Test-Beispielen:</td>
-                        <td>Schaut schön aus, ich hab claude noch geben schönheitlich die Tabelle visuell klarer zu strukturieren, nach dem zweiten Mal hat es mir gepasst.</td>
-                    </tr>
-                    <tr>
-                        <td>20.11.25</td>
-                        <td>Claude</td>
-                        <td>ich benutze bootstrap, will aber eigenes Styling: ich will h2 dunkel grün haben, h5 bold, groß hell grün, h6 bold, groß rot</td>
-                        <td>Hier ist dein erweitertes style.css mit den gewünschten Überschriften-Styles:</td>
-                        <td>Ich hab selbst versucht mit !important die Farbe zu ändern, aber es hat nicht funktioniert. Deshalb hat mir claude geholfen, beim ersten Mal hat es auch mit KI nicht funktioniert, der style von h2 war immer noch grün.</td>
-                    </tr>
-                    <tr>
-                        <td>20.11.25</td>
-                        <td>Claude</td>
-                        <td>h5 und h6 sollen gleich groß sein, und h6 ist nicht rot es ist immer noch grün, mach h2 blau bitte</td>
-                        <td>Hier ist das korrigierte CSS:</td>
-                        <td>Zweiter Versuch. Immer noch nicht funktioniert.</td>
-                    </tr>
-                    <tr>
-                        <td>20.11.25</td>
-                        <td>Claude</td>
-                        <td>ich möchte pass die Überschrift grün und fail die Überschrift rot, sag mir wie ich das machen kann: div class="row align-items-center">/div </td>
-                        <td>Ah, ich sehe das Problem! Bei Snow White steht im a-Tag class="text-success" (grün) statt class="text-danger" (rot). Hier ist der korrigierte HTML-Code:</td>
-                        <td>Jetzt hat es funktioniert.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <!-- END TABLE -->
+    <main class="container my-1">
+        <article>
+            <header class="mb-5">
+                <span>November 2025</span>
+                <h1 class="display-5 mt-2">Tagebuch</h1>        
+            </header>
+
+            <div class="alert alert-info d-flex justify-content-between align-items-center">
+                <span>📋 Dieser Tagebuch-Eintrag wird aus einer Markdown-Datei geladen</span>
+                <a href="/diary/diary.md" target="_blank" class="btn btn-outline-primary btn-sm">
+                    📄 Markdown ansehen
+                </a>
+            </div>
+
+            <div id="markdown-content">
+                <!-- Markdown wird hier eingefügt -->
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Lädt...</span>
+                    </div>
+                    <p class="mt-3 text-muted">Inhalt wird geladen...</p>
+                </div>
+            </div>
+        </article>
     </main>
 
     <div id="footer-placeholder"></div>
 
-        <script>
+    <script>
         fetch("/footer.html")
-        .then(res => res.text())
-        .then(html => document.getElementById("footer-placeholder").innerHTML = html);
-        </script>
+            .then(res => res.text())
+            .then(html => document.getElementById("footer-placeholder").innerHTML = html)
+            .catch(err => console.log('Footer konnte nicht geladen werden'));
+    </script>
+
+    <!-- Marked.js für Markdown-Parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script>
+        // Markdown-Datei laden und parsen
+        fetch('/diary/diary.md')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Markdown-Datei konnte nicht geladen werden');
+                }
+                return response.text();
+            })
+            .then(markdown => {
+                // Markdown zu HTML konvertieren
+                const html = marked.parse(markdown);
+                document.getElementById('markdown-content').innerHTML = html;
+                
+                // Tabelle mit Bootstrap-Klassen versehen
+                const table = document.querySelector('#markdown-content table');
+                if (table) {
+                    table.classList.add('table', 'table-bordered', 'table-striped', 'table-hover');
+                    table.style.tableLayout = 'fixed';
+                }
+            })
+            .catch(error => {
+                document.getElementById('markdown-content').innerHTML = `
+                    <div class="alert alert-danger">
+                        <h4>❌ Fehler beim Laden</h4>
+                        <p>Die Markdown-Datei konnte nicht geladen werden.</p>
+                        <p class="mb-0"><small>Fehler: ${error.message}</small></p>
+                    </div>
+                `;
+                console.error('Error loading markdown:', error);
+            });
+    </script>
 </body>
 </html>

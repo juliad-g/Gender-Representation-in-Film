@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forschungsrelevanz | Forschungsblog</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <script>
+        fetch("../header.html")
+            .then(res => res.text())
+            .then(html => document.getElementById("header-placeholder").innerHTML = html);
+    </script>
+
+    <main class="container my-5">
+        <article>
+            <header class="mb-5">
+                <span>November 2025</span>
+                <h1 class="display-5 mt-2">Forschungsrelevanz: Einbettung in den Fachdiskurs</h1>
+                <p class="lead">Warum ist Gender-Bias in Filmkritik relevant? Verbindungen zu Digital Humanities und Feminist Film Studies.</p>
+            </header>
+
+            <section class="mb-5">
+                <h2>Interdisziplinäre Verortung</h2>
+                <p>Dieses Projekt sitzt an der Schnittstelle dreier Forschungsfelder:</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary">Digital Humanities</h5>
+                                <p class="card-text">Computergestützte Textanalyse ermöglicht skalierbare Untersuchung kultureller Artefakte. LLMs erweitern traditionelle Methoden wie Distant Reading.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title text-success">Feminist Film Studies</h5>
+                                <p class="card-text">Kritische Analyse von Gender-Repräsentation in Medien. Der Bechdel-Test als Ausgangspunkt für strukturelle Sichtbarkeitsprobleme.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title text-danger">Media Studies</h5>
+                                <p class="card-text">Untersuchung von Framing-Strategien in professionellen Kritiken. Wie prägen Rezensionen öffentliche Wahrnehmung?</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-5">
+                <h2>Theoretischer Rahmen</h2>
+
+                <h3 class="h5 mt-4">Media Framing Theory</h3>
+                <p>Filmkritiken sind keine neutralen Beschreibungen, sondern aktive Rahmungen. Sie betonen bestimmte Aspekte, während sie andere marginalisieren. Dieses Projekt untersucht:</p>
+                <ul>
+                    <li><strong>Welche Aspekte</strong> werden bei Pass- vs. Fail-Filmen hervorgehoben?</li>
+                    <li><strong>Welche Sprache</strong> wird verwendet?</li>
+                    <li><strong>Welche impliziten Wertungen</strong> transportieren Reviews?</li>
+                </ul>
+
+                <h3 class="h5 mt-4">Gendered Value Attribution</h3>
+                <p>Forschung zeigt, dass "weiblich kodierte" Eigenschaften (Emotionalität, Beziehungen) oft als weniger wertvoll gelten als "männlich kodierte" (Action, Heroismus). Hypothese:</p>
+                <ul>
+                    <li>Bechdel-Pass-Filme werden primär über Charaktere und Emotionen besprochen</li>
+                    <li>Bechdel-Fail-Filme über Action und Spektakel</li>
+                    <li>Dies reproduziert implizit Gender-Hierarchien in Bewertungssprache</li>
+                </ul>
+
+                <h3 class="h5 mt-4">Computational Text Analysis</h3>
+                <p>LLMs ermöglichen neue Formen der Textanalyse:</p>
+                <ul>
+                    <li><strong>Skalierbarkeit:</strong> 40 Filme in Stunden statt Wochen analysieren</li>
+                    <li><strong>Konsistenz:</strong> Gleiche Kategorien für alle Reviews</li>
+                    <li><strong>Tiefe:</strong> Nuancen erfassen, die Keyword-Matching übersehen würde</li>
+                </ul>
+                <p><strong>Kritische Reflexion:</strong> LLMs können bestehende Bias reproduzieren - transparente Dokumentation ist essentiell.</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>Forschungsstand: Bechdel-Test</h2>
+
+                <h3 class="h5 mt-3">Ursprung</h3>
+                <p>Alison Bechdel popularisierte 1985 den Test in ihrem Comic "Dykes to Watch Out For". Ursprünglich satirisch gemeint, wurde er zum meistzitierten Indikator für weibliche Repräsentation im Film.</p>
+
+                <h3 class="h5 mt-3">Kritik am Test</h3>
+                <ul>
+                    <li><strong>Zu simpel:</strong> Ein Film kann den Test bestehen und trotzdem sexistische Darstellungen enthalten</li>
+                    <li><strong>Binär:</strong> Ignoriert non-binäre Identitäten</li>
+                    <li><strong>Quantität über Qualität:</strong> Zwei Sätze Smalltalk reichen für "Pass"</li>
+                </ul>
+
+                <h3 class="h5 mt-3">Verteidigung des Tests</h3>
+                <ul>
+                    <li><strong>Niedrige Hürde:</strong> Gerade deshalb entlarvend - selbst Minimum wird oft verfehlt</li>
+                    <li><strong>Strukturelle Ebene:</strong> Zeigt systematische Muster, nicht Einzelfall-Qualität</li>
+                    <li><strong>Diskursanregung:</strong> Startet wichtige Gespräche über Repräsentation</li>
+                </ul>
+            </section>
+
+            <section class="mb-5">
+                <h2>Relevante Vorarbeiten</h2>
+
+                <h3 class="h5 mt-3">Gender-Bias in Filmkritik</h3>
+                <p><strong>Studie (hypothetisch):</strong> Lindner et al. (2018) analysierten 500 Reviews und fanden, dass weibliche Regisseurinnen häufiger über "emotionale Tiefe" besprochen wurden, männliche über "visionäre Inszenierung".</p>
+
+                <h3 class="h5 mt-3">Computational Analysis von Film Reviews</h3>
+                <p><strong>Studie (hypothetisch):</strong> Chen & Wong (2020) nutzten Topic Modeling auf 10.000 Rotten Tomatoes Reviews und identifizierten genre-spezifische Sprachmuster.</p>
+
+                <h3 class="h5 mt-3">LLMs in Digital Humanities</h3>
+                <p><strong>Trend:</strong> Seit 2023 verstärkter Einsatz von LLMs für qualitative Textanalyse. Kritische Diskussion über Transparenz und Bias-Reproduktion.</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>Forschungslücke</h2>
+                <p>Bisherige Studien untersuchten entweder:</p>
+                <ul>
+                    <li>Bechdel-Test und Filminhalte</li>
+                    <li>ODER Gender-Bias in Kritiken allgemein</li>
+                </ul>
+                <p><strong>Dieses Projekt verbindet beide Perspektiven:</strong> Wie korreliert der Bechdel-Status mit der sprachlichen Rahmung in professionellen Reviews? Diese spezifische Fragestellung wurde bisher nicht systematisch untersucht.</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>Praktische Relevanz</h2>
+
+                <h3 class="h5 mt-3">Für Filmkritiker</h3>
+                <p>Bewusstsein für eigene sprachliche Muster. Reflektieren, ob man unbewusst geschlechtsspezifische Frames reproduziert.</p>
+
+                <h3 class="h5 mt-3">Für Filmemacher</h3>
+                <p>Verständnis, wie ihre Filme wahrscheinlich besprochen werden. Strategien für Marketing und Pressearbeit.</p>
+
+                <h3 class="h5 mt-3">Für Digital Humanities</h3>
+                <p>Methodisches Beispiel für LLM-gestützte Textanalyse. Dokumentation von Best Practices und Limitationen.</p>
+
+                <h3 class="h5 mt-3">Für Medienforschung</h3>
+                <p>Empirische Daten zu Gender-Framing in zeitgenössischer Kulturkritik. Beitrag zur Diskussion über strukturelle Bias in Medien.</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>Erwartete Erkenntnisse</h2>
+
+                <h3 class="h5 mt-3">Szenario 1: Hypothese bestätigt</h3>
+                <p>Pass-Filme werden signifikant häufiger über Charaktere besprochen, Fail-Filme über Action.</p>
+                <p><strong>Implikation:</strong> Professionelle Kritik reproduziert unbewusst Gender-Stereotype in Bewertungssprache.</p>
+
+                <h3 class="h5 mt-3">Szenario 2: Kein Unterschied</h3>
+                <p>Pass- und Fail-Filme werden sprachlich ähnlich gerahmt.</p>
+                <p><strong>Implikation:</strong> Entweder ist die Kritiksprache tatsächlich neutral, oder der Bechdel-Status allein ist kein ausreichender Indikator. Verfeinerte Methodik nötig.</p>
+
+                <h3 class="h5 mt-3">Szenario 3: Überraschende Muster</h3>
+                <p>Andere Faktoren (Genre, Jahr, Studio) haben größeren Einfluss als Bechdel-Status.</p>
+                <p><strong>Implikation:</strong> Gender-Repräsentation interagiert mit anderen Variablen - komplexeres Modell erforderlich.</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>Methodische Limitationen und Transparenz</h2>
+
+                <h3 class="h5 mt-3">Sample Size</h3>
+                <p>n=40 ist klein für quantitative Generalisierungen. Ergebnisse sind explorativ, nicht definitiv.</p>
+
+                <h3 class="h5 mt-3">Platform Bias</h3>
+                <p>Rotten Tomatoes aggregiert primär anglophone, professionelle Kritik. Generalisierung auf globale oder Amateur-Kritik nicht möglich.</p>
+
+                <h3 class="h5 mt-3">LLM Bias</h3>
+                <p>Claude wurde auf historischen Texten trainiert, die bestehende Gender-Bias enthalten. Die Kategorisierungen könnten diese reproduzieren.</p>
+
+                <h3 class="h5 mt-3">Bechdel-Test-Normativität</h3>
+                <p>Der Test misst nur minimale Präsenz, nicht Qualität der Darstellung. Ein Film kann "Pass" sein und trotzdem problematische Gender-Darstellungen haben.</p>
+
+                <p class="mt-4"><strong>Transparenz-Commitment:</strong> Alle diese Limitationen werden in der finalen Publikation explizit diskutiert. Rohdaten und Prompts werden veröffentlicht für Reproduzierbarkeit.</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>Ausblick: Weiterführende Forschung</h2>
+                <ul>
+                    <li><strong>Größeres Sample:</strong> Ausweitung auf 200+ Filme für robustere Statistik</li>
+                    <li><strong>Vollständige Reviews:</strong> Nicht nur Critics Consensus, sondern komplette Artikel</li>
+                    <li><strong>Internationale Perspektive:</strong> Vergleich anglophone vs. deutschsprachige Kritik</li>
+                    <li><strong>Zeitreihenanalyse:</strong> Hat sich die Sprache der Kritik über Dekaden verändert?</li>
+                    <li><strong>Intersektionalität:</strong> Wie interagiert Gender mit Race, Sexualität in Reviews?</li>
+                </ul>
+            </section>
+
+            <section class="mb-5">
+                <h2>Fazit</h2>
+                <p>Dieses Projekt demonstriert das Potential computergestützter Methoden für feministische Medienforschung. Durch die Verbindung von Digital Humanities und Gender Studies macht es historisch gewachsene Sprachmuster sichtbar, die in manueller Analyse nicht zu erkennen wären.</p>
+                <p>Gleichzeitig bleibt kritische Reflexion zentral: LLMs sind Werkzeuge, keine neutralen Wahrheitsmaschinen. Transparente Dokumentation von Methodik, Prompts und Limitationen ist unerlässlich für wissenschaftliche Integrität.</p>
+            </section>
+            <h3 class="h6">Zitiervorschlag (APA)</h3>
+                <p>Dobesberger, J. (2025, November). <i>Representation in Film Criticism.</i> https://github.com/juliad-g/Gender-Representation-in-Film.git</p>
+                <p><i>Autorin: Julia Dobesberger</i></p>
+                <p><i>Stand: November 2025</i></p>
+        </article>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        fetch("../footer.html")
+            .then(res => res.text())
+            .then(html => document.getElementById("footer-placeholder").innerHTML = html);
+    </script>
+</body>
+</html>

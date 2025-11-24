@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Engineering | Forschungsblog</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <script>
+        fetch("../header.html")
+            .then(res => res.text())
+            .then(html => document.getElementById("header-placeholder").innerHTML = html);
+    </script>
+
+    <main class="container my-5">
+        <article>
+            <header class="mb-5">
+                <span>November 2025</span>
+                <h1 class="display-5 mt-2">Prompt Engineering für Filmkritik-Analyse</h1>
+                <p class="lead">Welche Prompts eignen sich, um sprachliche Muster in Reviews zu kategorisieren?</p>
+            </header>
+
+            <section class="mb-5">
+                <h2>Zielsetzung</h2>
+                <p>Das LLM (Claude von Anthropic) soll professionelle Filmkritiken analysieren und kategorisieren. Konkret soll es für jeden Review identifizieren:</p>
+                <ul>
+                    <li><strong>Inhaltlicher Fokus:</strong> Wird primär über Charaktere, Handlung, Action/Visuals oder Romantik gesprochen?</li>
+                    <li><strong>Tonalität:</strong> Ist die Review positiv, negativ oder neutral?</li>
+                    <li><strong>Gender-Darstellung:</strong> Werden explizit Geschlechterrollen thematisiert?</li>
+                    <li><strong>Sprachliche Marker:</strong> Welche Adjektive dominieren?</li>
+                </ul>
+            </section>
+
+            <section class="mb-5">
+                <h2>Entwicklungsprozess</h2>
+                
+                <h3 class="h5">Iteration 1: Zu offener Prompt</h3>
+                <div class="bg-light p-3 rounded mb-3">
+                    <p class="font-monospace mb-0">"Analysiere diese Filmkritik und beschreibe die Hauptthemen."</p>
+                </div>
+                <p><strong>Problem:</strong> Output zu variabel, keine strukturierte Kategorisierung, schwer vergleichbar.</p>
+
+                <h3 class="h5 mt-4">Iteration 2: Strukturierte Kategorien</h3>
+                <div class="bg-light p-3 rounded mb-3">
+                    <p class="font-monospace mb-0">"Analysiere diese Filmkritik und kategorisiere den inhaltlichen Fokus: Charakter, Handlung, Action, Romantik. Gib nur eine Kategorie an."</p>
+                </div>
+                <p><strong>Problem:</strong> Zu restriktiv - viele Reviews behandeln mehrere Aspekte. Forcierte Einzelauswahl verfälscht die Realität.</p>
+
+                <h3 class="h5 mt-4">Iteration 3: Multiple Tags mit Gewichtung</h3>
+                <div class="bg-light p-3 rounded mb-3">
+                    <p class="font-monospace">
+                        "Analysiere diese Filmkritik und gib an, welche Aspekte behandelt werden.<br>
+                        Vergib für jeden Aspekt eine Gewichtung (Primary, Secondary, Mentioned):<br>
+                        - Charakterentwicklung<br>
+                        - Handlung/Plot<br>
+                        - Action/Visuelle Effekte<br>
+                        - Romantik/Beziehungen<br>
+                        - Schauspiel<br>
+                        - Regie/Inszenierung<br><br>
+                        Format: JSON mit Gewichtungen"
+                    </p>
+                </div>
+                <p><strong>Verbesserung:</strong> Differenziertere Ergebnisse, aber JSON-Output noch inkonsistent.</p>
+
+                <h3 class="h5 mt-4">Iteration 4: Finaler Prompt (aktuell im Test)</h3>
+                <div class="bg-light p-3 rounded mb-3">
+                    <pre class="font-monospace mb-0" style="white-space: pre-wrap;">Du bist ein Experte für Filmkritik-Analyse. Analysiere die folgende Review und kategorisiere sie nach diesen Kriterien:
+
+1. FOKUS (primär/sekundär/nicht erwähnt):
+   - Charakterentwicklung
+   - Handlung/Plot
+   - Action/Visuelle Effekte
+   - Emotionale Tiefe
+   - Schauspiel
+   - Technische Aspekte (Regie, Kamera, etc.)
+
+2. TONALITÄT:
+   - Positiv/Negativ/Gemischt (mit Prozentangabe)
+
+3. GENDER-ASPEKTE:
+   - Werden weibliche Charaktere explizit erwähnt? (Ja/Nein)
+   - Werden männliche Charaktere explizit erwähnt? (Ja/Nein)
+   - Geschlechtsneutrale Formulierungen? (Ja/Nein)
+
+4. AUFFÄLLIGE ADJEKTIVE:
+   - Liste die 5 häufigsten wertenden Adjektive
+
+Antworte im folgenden JSON-Format:
+{
+  "fokus": {
+    "charakter": "primär|sekundär|nicht_erwähnt",
+    ...
+  },
+  "tonalität": {
+    "positiv": 80,
+    "negativ": 20
+  },
+  "gender": {
+    "weiblich_erwähnt": true,
+    ...
+  },
+  "adjektive": ["...", "...", ...]
+}
+
+REVIEW:
+[Hier wird der Critics Consensus eingefügt]</pre>
+                </div>
+            </section>
+
+            <section class="mb-5">
+                <h2>Beispiel-Analyse</h2>
+                
+                <h3 class="h5">Input: Thunderbolts* (Pass)</h3>
+                <div class="bg-light p-3 rounded mb-3">
+                    <p class="fst-italic">"Marvel's latest assembles a compelling team of antiheroes whose complex motivations drive a character-focused narrative that balances intimate moments with spectacular action sequences."</p>
+                </div>
+
+                <h3 class="h5">LLM Output (gekürzt)</h3>
+                <div class="bg-light p-3 rounded mb-3">
+                    <pre class="font-monospace" style="white-space: pre-wrap;">{
+  "fokus": {
+    "charakter": "primär",
+    "handlung": "sekundär",
+    "action": "sekundär",
+    "emotionale_tiefe": "primär"
+  },
+  "tonalität": {
+    "positiv": 85,
+    "negativ": 15
+  },
+  "gender": {
+    "weiblich_erwähnt": false,
+    "männlich_erwähnt": false,
+    "neutral": true
+  },
+  "adjektive": ["compelling", "complex", "character-focused", "intimate", "spectacular"]
+}</pre>
+                </div>
+
+                <h3 class="h5 mt-4">Interpretation</h3>
+                <p>Die Review von Thunderbolts* fokussiert primär auf Charakterentwicklung und emotionale Tiefe - typisch für einen Bechdel-Pass-Film laut Hypothese. Interessant: Trotz weiblicher Hauptrollen werden diese nicht explizit gendered erwähnt.</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>Herausforderungen</h2>
+                
+                <h3 class="h5">1. Subjektivität der Kategorien</h3>
+                <p>Was genau ist "Charakterentwicklung" vs. "emotionale Tiefe"? Die Grenzen sind fließend. Lösung: Klare Definitionen im Prompt-Kontext, akzeptieren von Überschneidungen.</p>
+
+                <h3 class="h5 mt-4">2. JSON-Konsistenz</h3>
+                <p>LLMs neigen dazu, JSON-Strukturen leicht zu variieren. Lösung: Explizites Beispiel-JSON im Prompt, strikte Formatanweisung, Post-Processing zur Validierung.</p>
+
+                <h3 class="h5 mt-4">3. Implizite Gender-Bias</h3>
+                <p>Das LLM selbst könnte Gender-Bias haben. Lösung: Bewusste Formulierung neutraler Prompts, Dokumentation möglicher LLM-Limitationen.</p>
+
+                <h3 class="h5 mt-4">4. Kurze Texte</h3>
+                <p>Manche Critics Consensus sind nur 1-2 Sätze lang - wenig Material für differenzierte Analyse. Lösung: Ehrliche Limitation akzeptieren, ggf. zusätzlich Full Reviews analysieren (nächste Phase).</p>
+            </section>
+
+            <section class="mb-5">
+                <h2>Batch-Processing-Workflow</h2>
+                <ol>
+                    <li><strong>Daten vorbereiten:</strong> CSV-Export aus Google Sheets</li>
+                    <li><strong>Python-Script:</strong> Iteration über alle 40 Filme</li>
+                    <li><strong>API-Calls:</strong> Claude API mit Rate Limiting (50 Requests/Minute)</li>
+                    <li><strong>Speichern:</strong> JSON-Outputs in separaten Files</li>
+                    <li><strong>Konsolidierung:</strong> Alle Ergebnisse in neue Google Sheets-Tabelle</li>
+                    <li><strong>Validierung:</strong> Manuelle Stichproben-Prüfung (10% der Daten)</li>
+                </ol>
+            </section>
+
+            <section class="mb-5">
+                <h2>Geplante Erweiterungen</h2>
+                <ul>
+                    <li><strong>Sentiment-Granularität:</strong> Zusätzliche Kategorien wie "sarkastisch", "enthusiastisch", "distanziert"</li>
+                    <li><strong>Vergleichsanalyse:</strong> Prompt für direkten Pass vs. Fail Vergleich</li>
+                    <li><strong>Quote-Extraktion:</strong> Automatische Identifikation besonders aussagekräftiger Textstellen</li>
+                    <li><strong>Genre-spezifische Prompts:</strong> Angepasste Kategorien für Action vs. Drama</li>
+                </ul>
+            </section>
+
+            <section class="mb-5">
+                <h2>Lessons Learned</h2>
+                <ul>
+                    <li><strong>Start simple:</strong> Erst grundlegende Kategorisierung, dann verfeinern</li>
+                    <li><strong>Iterate fast:</strong> Test-Runs mit 5 Filmen statt direkt alle 40</li>
+                    <li><strong>Document everything:</strong> Jede Prompt-Version dokumentieren im Journal</li>
+                    <li><strong>Embrace ambiguity:</strong> Nicht jede Review passt in klare Boxen - das ist okay</li>
+                    <li><strong>Validate manually:</strong> LLMs sind mächtig, aber nicht fehlerfrei</li>
+                </ul>
+            </section>
+            <h3 class="h6">Zitiervorschlag (APA)</h3>
+                <p>Dobesberger, J. (2025, November). <i>Representation in Film Criticism.</i> https://github.com/juliad-g/Gender-Representation-in-Film.git</p>
+                <p><i>Autorin: Julia Dobesberger</i></p>
+                <p><i>Stand: November 2025</i></p>
+        </article>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        fetch("../footer.html")
+            .then(res => res.text())
+            .then(html => document.getElementById("footer-placeholder").innerHTML = html);
+    </script>
+</body>
+</html>

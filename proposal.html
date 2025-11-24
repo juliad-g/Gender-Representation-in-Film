@@ -5,42 +5,259 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Forschungsblog: Gender Representation in Film</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkfj9c5lJl1O5Xv6yXjHj+Q0LJ8F6dF4Ml4zX1yrUZiM+/w1dU0H6df7W0x0p/1H" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
     <div id="header-placeholder"></div>
 
-        <script>
+    <script>
         fetch("/header.html")
-        .then(res => res.text())
-        .then(html => document.getElementById("header-placeholder").innerHTML = html);
-        </script>
+            .then(res => res.text())
+            .then(html => document.getElementById("header-placeholder").innerHTML = html);
+    </script>
+
+    <main class="container my-5">
         <section>
             <h2>Proposal</h2>
             <h3>Bechdel Test & Film Review Language: Gender Representation in Film Criticism</h3>
-            <section class="intro">
+            
+            <section class="intro mb-5">
                 <h1>Über diesen Blog</h1>
                 <p>Dieser Forschungsblog dokumentiert mein Projekt zur Analyse von Gender-Repräsentation in Filmkritiken. Ich untersuche, ob sich sprachliche Muster in professionellen Reviews systematisch unterscheiden – je nachdem, ob Filme den Bechdel-Test bestehen oder nicht.</p>
-                    <p>Der <strong>Bechdel-Test</strong> aus dem Jahr 1985 stellt drei simple Fragen an jeden Film:</p>
-                    <ol class="mb-3">
-                        <li>Gibt es mindestens zwei benannte weibliche Charaktere?</li>
-                        <li>Sprechen sie miteinander?</li>
-                        <li>Über etwas anderes als einen Mann?</li>
-                    </ol>
+                <p>Der <strong>Bechdel-Test</strong> aus dem Jahr 1985 stellt drei simple Fragen an jeden Film:</p>
+                <ol class="mb-3">
+                    <li>Gibt es mindestens zwei benannte weibliche Charaktere?</li>
+                    <li>Sprechen sie miteinander?</li>
+                    <li>Über etwas anderes als einen Mann?</li>
+                </ol>
                 <p>Klingt einfach? Ist es auch – und trotzdem fallen erstaunlich viele Blockbuster durch! 🤯</p>
+                
                 <h2 class="mb-3">🔍 Die große Frage</h2>
                 <p class="fs-5"><em>Schreiben professionelle Filmkritiker:innen unterschiedlich über Filme, je nachdem ob sie den Bechdel-Test bestehen oder nicht?</em></p>
                 <p>Fokussieren sich Reviews von Bechdel-Pass-Filmen mehr auf <strong>Charakterentwicklung und Dialoge</strong>, während Fail-Film-Reviews eher <strong>Action, Explosionen und visuelle Effekte</strong> in den Vordergrund stellen?</p>
             </section>
-            <img src="img/img.pdf" alt="Bechdel Test">
+
+            <section class="mb-5">
+                <h2>📋 Mini-Projektplan</h2>
+                
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="h5 mb-0">Meilensteine</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th width="20%">Phase</th>
+                                        <th width="50%">Beschreibung</th>
+                                        <th width="30%">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Phase 1</strong></td>
+                                        <td>
+                                            <strong>Datensammlung & -aufbereitung</strong>
+                                            <ul class="small mb-0 mt-2">
+                                                <li>40 Filme auswählen (20 Pass / 20 Fail)</li>
+                                                <li>Critics Consensus von Rotten Tomatoes extrahieren</li>
+                                                <li>Datenstruktur in Google Sheets aufbauen</li>
+                                            </ul>
+                                        </td>
+                                        <td><span class="badge bg-success">Abgeschlossen</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Phase 2</strong></td>
+                                        <td>
+                                            <strong>Prompt Engineering</strong>
+                                            <ul class="small mb-0 mt-2">
+                                                <li>Kategorisierungs-Prompts entwickeln</li>
+                                                <li>Test-Läufe an 5 Beispielfilmen</li>
+                                                <li>Prompt-Optimierung basierend auf Ergebnissen</li>
+                                            </ul>
+                                        </td>
+                                        <td><span class="badge bg-warning text-dark">In Arbeit</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Phase 3</strong></td>
+                                        <td>
+                                            <strong>LLM-Analyse</strong>
+                                            <ul class="small mb-0 mt-2">
+                                                <li>Batch-Processing aller 40 Filme</li>
+                                                <li>Kategorisierung: Themen, Fokus, Sprache</li>
+                                                <li>Ergebnisse strukturiert erfassen</li>
+                                            </ul>
+                                        </td>
+                                        <td><span class="badge bg-secondary">Geplant</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Phase 4</strong></td>
+                                        <td>
+                                            <strong>Auswertung & Visualisierung</strong>
+                                            <ul class="small mb-0 mt-2">
+                                                <li>Statistische Analyse der Kategorien</li>
+                                                <li>Vergleich Pass vs. Fail</li>
+                                                <li>Ergebnisse dokumentieren</li>
+                                            </ul>
+                                        </td>
+                                        <td><span class="badge bg-secondary">Geplant</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h3 class="h5 mb-0">⚙️ Technologie-Stack</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h4 class="h6 text-success">Datenmanagement</h4>
+                                <ul>
+                                    <li><strong>Google Sheets</strong> – Zentrale Datenbasis für alle Filme und Reviews</li>
+                                    <li><strong>CSV Export</strong> – Für LLM-Processing</li>
+                                    <li><strong>Bechdel Test Database</strong> – Quelle für Pass/Fail-Status</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h4 class="h6 text-success">Analyse & Processing</h4>
+                                <ul>
+                                    <li><strong>Claude (Anthropic)</strong> – LLM für Textanalyse</li>
+                                    <li><strong>Python</strong> – Optional für Batch-Processing und Automatisierung</li>
+                                    <li><strong>Prompt Engineering</strong> – Manuelle Entwicklung der Kategorisierungs-Logik</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h4 class="h6 text-success">Dokumentation</h4>
+                                <ul>
+                                    <li><strong>HTML/CSS</strong> – Statische Website als Forschungsblog</li>
+                                    <li><strong>Bootstrap</strong> – Frontend Framework</li>
+                                    <li><strong>Markdown</strong> – Blog-Einträge in Markdown-Format</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h4 class="h6 text-success">Quellen</h4>
+                                <ul>
+                                    <li><strong>Rotten Tomatoes</strong> – Critics Consensus Texte</li>
+                                    <li><strong>IMDb</strong> – Cross-Referenz für Film-Metadaten</li>
+                                    <li><strong>GitHub</strong> – Versionskontrolle & Hosting</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-danger text-white">
+                        <h3 class="h5 mb-0">⚠️ Erwartete Herausforderungen</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="accordion" id="challengesAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                        <strong>1. Manuelle Datenextraktion</strong>
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#challengesAccordion">
+                                    <div class="accordion-body">
+                                        <p><strong>Problem:</strong> Rotten Tomatoes bietet keine öffentliche API für Critics Consensus.</p>
+                                        <p><strong>Lösung:</strong> Systematischer manueller Workflow mit strukturierter Dokumentation. Zeitintensiv, aber qualitativ hochwertig.</p>
+                                        <p class="mb-0"><strong>Risiko:</strong> Skalierbarkeit begrenzt auf ~40-50 Filme.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingTwo">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        <strong>2. Subjektivität der Kategorisierung</strong>
+                                    </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#challengesAccordion">
+                                    <div class="accordion-body">
+                                        <p><strong>Problem:</strong> Wie definiere ich objektiv, ob ein Review "Charakterentwicklung" oder "Action" fokussiert?</p>
+                                        <p><strong>Lösung:</strong> Klare Kategorien-Definitionen im Prompt. Mehrere Test-Iterationen zur Validierung.</p>
+                                        <p class="mb-0"><strong>Risiko:</strong> LLM könnte inkonsistente Ergebnisse liefern.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingThree">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                        <strong>3. Stichprobengröße & Repräsentativität</strong>
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#challengesAccordion">
+                                    <div class="accordion-body">
+                                        <p><strong>Problem:</strong> 40 Filme sind eine kleine Stichprobe. Sind die Ergebnisse aussagekräftig?</p>
+                                        <p><strong>Lösung:</strong> Balancierte Auswahl nach Genre, Jahr und Popularität. Transparente Limitation im Fazit.</p>
+                                        <p class="mb-0"><strong>Risiko:</strong> Ergebnisse möglicherweise nicht generalisierbar.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingFour">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                        <strong>4. Genre-Bias</strong>
+                                    </button>
+                                </h2>
+                                <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#challengesAccordion">
+                                    <div class="accordion-body">
+                                        <p><strong>Problem:</strong> Action-Filme fallen häufiger durch den Bechdel-Test. Messe ich Genre-Unterschiede statt Gender-Bias?</p>
+                                        <p><strong>Lösung:</strong> Genre-balancierte Auswahl. Separate Analyse nach Genre-Kategorien.</p>
+                                        <p class="mb-0"><strong>Risiko:</strong> Konfundierende Variablen schwer zu isolieren.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingFive">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                        <strong>5. LLM-Halluzinationen & Konsistenz</strong>
+                                    </button>
+                                </h2>
+                                <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#challengesAccordion">
+                                    <div class="accordion-body">
+                                        <p><strong>Problem:</strong> LLMs können inkonsistente oder erfundene Kategorisierungen liefern.</p>
+                                        <p><strong>Lösung:</strong> Strukturierte JSON-Ausgabe erzwingen. Test-Runs mit manueller Validierung.</p>
+                                        <p class="mb-0"><strong>Risiko:</strong> Fehlerhafte Analysen könnten unbemerkt bleiben.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning">
+                    <strong>💡 Wichtiger Hinweis:</strong> Dieses Projekt ist explorativ und soll Hypothesen generieren, nicht abschließend beweisen. Die Ergebnisse sind als Ausgangspunkt für weitere Forschung zu verstehen.
+                </div>
+            </section>
+
+            <section class="mb-5">
+                <h2>📚 Weiterführende Blog-Einträge</h2>
+                <p>Die einzelnen Projektphasen werden detailliert in separaten Blog-Posts dokumentiert:</p>
+                <ul>
+                    <li><a href="/fokus/datenaufbereitung.html">Datenaufbereitung: Herausforderungen & Lösungen</a></li>
+                    <li><a href="/fokus/prompt-engineering.html">Prompt Engineering für LLM-Analyse</a> (coming soon)</li>
+                    <li><a href="/fokus/forschungsrelevanz.html">forschungsrelevanz</a> (coming soon)</li>
+                    <li><a href="/fokus/visualisierung.html">Visualisierung</a></li> (coming soon)
+                </ul>
+            </section>
         </section>
     </main>
+
     <div id="footer-placeholder"></div>
 
-        <script>
+    <script>
         fetch("/footer.html")
-        .then(res => res.text())
-        .then(html => document.getElementById("footer-placeholder").innerHTML = html);
-        </script>
+            .then(res => res.text())
+            .then(html => document.getElementById("footer-placeholder").innerHTML = html);
+    </script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

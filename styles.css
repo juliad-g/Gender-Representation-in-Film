@@ -7,15 +7,16 @@ body {
 }
 
 header {
-    background: url('img/img_chairs.png') no-repeat center center fixed;
+    background: url('img/imgchairs.png') no-repeat center center fixed;
     background-size: cover;
     padding: 20px 0;
+    opacity: 0.7;
     text-align: center;
-    color:#410503;
+    color:#eee6e6;
 }
 
 header h1 a {
-    color: #410503;
+    color: #ffffff;
     text-decoration: none;
 }
 
@@ -35,7 +36,7 @@ nav ul li {
 }
 
 nav ul li a {
-    color: #410503;
+    color: #ffffff;
     text-decoration: none;
 }
 
@@ -45,8 +46,10 @@ main {
 
 footer {
     text-align: center;
-    padding: 20px 0;
-    background: #410503;
+    background: url('img/imgchairs.png') no-repeat center center fixed;
+    background-size: cover;
+    padding: 0.5px 0.3px;
+    opacity: 0.8;
     color: #ffffff;
 }
 
@@ -57,7 +60,11 @@ footer a {
 
 /* Eigene Überschriften-Styles (überschreiben Bootstrap) */
 h2, h2 a {
-    color: #06285a !important;
+    color: #000001 !important;
+}
+
+h3 a {
+    color: #ffffff; 
 }
 
 h5, h5 a {
@@ -104,6 +111,46 @@ h6, h6.text-danger, .text-danger h6 {
     height: auto;
 }
 
+/* ========== Alert Styling - Gelb statt Grün/Blau ========== */
+.alert-warning {
+    background-color: #fff3cd !important;
+    border-color: #ffc107 !important;
+    color: #856404 !important;
+}
+
+.alert-info {
+    background-color: #fff3cd !important;
+    border-color: #ffc107 !important;
+    color: #856404 !important;
+}
+
+/* ========== PASS/FAIL Film Titel Styling ========== */
+.card-title-pass {
+    color: #198754 !important;
+    font-weight: bold;
+}
+
+.card-title-fail {
+    color: #dc3545 !important;
+    font-weight: bold;
+}
+
+.card-title-pass a,
+.card-title-fail a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.card-title-pass a:hover {
+    color: #146c43 !important;
+    text-decoration: underline;
+}
+
+.card-title-fail a:hover {
+    color: #b02a37 !important;
+    text-decoration: underline;
+}
+
 /* ========== Blog Post Cards (kompakt & rund) ========== */
 .post-card {
     display: inline-block;           /* für nebeneinander */
@@ -122,7 +169,7 @@ h6, h6.text-danger, .text-danger h6 {
 }
 
 .post-card:hover {
-    border-left-color: #06285a;
+    border-left-color: #000205;
     box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     transform: translateY(-2px);    /* leichter Hover-Effekt */
 }
@@ -134,7 +181,7 @@ h6, h6.text-danger, .text-danger h6 {
 }
 
 .post-card:hover h3 {
-    color: #06285a;
+    color: #00060f;
 }
 
 .post-card .post-date {
