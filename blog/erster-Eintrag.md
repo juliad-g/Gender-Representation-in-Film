@@ -33,19 +33,18 @@ Um die Funktionsweise des Bechdel-Tests zu verdeutlichen, hier zwei konkrete Fil
 
 ---
 
-### FAIL: [Snow White and the Huntsman (2012)](films/fail/snowwhite.html)
+### FAIL: [Captain America: Brave New World (2025)](films/fail/brave.html)
 
 **Genre:** Fantasy, Adventure  
 **Jahr:** 2012
 
 **Warum Fail?**
-- **Snow White** und die **böse Königin Ravenna** haben keine gemeinsame Szene
-- Königin Ravenna spricht hauptsächlich über den **Huntsman** (männliche Figur)
-- Keine bedeutende Konversation zwischen benannten weiblichen Charakteren ohne männlichen Bezug
+- **Captain America** und die **anderen weibliche Charaktere** haben gemeinsame Szenen
+- Die weiblichen Charaktere haben keine bedeutende Konversation miteinander, deswegen auch keine Konversation ohne männlichen Bezug
 
 ---
 
-**Wichtig:** Selbst Filme mit starken weiblichen Hauptrollen können den Bechdel-Test nicht bestehen, wenn ihre Gespräche sich primär um männliche Charaktere drehen. Umgekehrt kann ein Film den Test bestehen und trotzdem problematische Gender-Darstellungen enthalten.
+**Wichtig:** Selbst Filme mit weiblichen Hauptrollen können den Bechdel-Test nicht bestehen, wenn sie keine Gespräche miteinander führen. Umgekehrt kann ein Film den Test bestehen und trotzdem problematische Gender-Darstellungen enthalten.
 
 ---
 
@@ -145,7 +144,7 @@ Diese Einschränkungen werden transparent diskutiert und in der Methodik reflekt
 
 Die computergestützte Analyse macht historische Gender-Bias in professioneller Filmkritik sichtbar und eröffnet Perspektiven für skalierbare, reproduzierbare Studien zur feministischen Medienforschung. Sie zeigt, dass schon minimale strukturelle Kriterien wie der Bechdel-Test wertvolle Hinweise auf tiefere sprachliche Muster liefern können.
 
-Die Beispiele von **Thunderbolts*** (Pass) und **Snow White and the Huntsman** (Fail) verdeutlichen, dass der Test unabhängig von Budget, Star-Power oder filmischer Qualität funktioniert. Er erfasst eine grundlegende strukturelle Dimension: Sprechen Frauen im Film miteinander über etwas anderes als Männer?
+Die Beispiele in diesem ausgewählten Genre von Action | Superhelden wie **Thunderbolts*** (Pass) und **Captain America: Brave New World** (Fail) verdeutlichen, dass der Test unabhängig von Budget, Star-Power oder filmischer Qualität funktioniert. Er erfasst eine grundlegende strukturelle Dimension: Sprechen Frauen im Film miteinander über etwas anderes als Männer?
 
 ---
 

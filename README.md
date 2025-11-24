@@ -44,7 +44,7 @@ Der Bechdel-Test (1985) prüft drei simple Kriterien:
 │   └── diary.html
 ├── /films/                 # Filmseiten (geplant)
 │   ├── /fail/
-│   ├──── snowwhite.html
+│   ├──── brave.html
 │   ├── /pass/
 │   └──── thunderbolts.html
 Fokus (geplant)
