@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bechdel Test & Film Review Language | Forschungsblog</title>
+    <title>Datenaufbereitung</title>
     <link rel="stylesheet" href="../styles.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
@@ -11,344 +11,74 @@
     <div id="header-placeholder"></div>
 
     <script>
-        fetch("../header.html")
+        fetch("/header.html")
             .then(res => res.text())
-            .then(html => document.getElementById("header-placeholder").innerHTML = html);
+            .then(html => document.getElementById("header-placeholder").innerHTML = html)
+            .catch(err => console.log('Header konnte nicht geladen werden'));
     </script>
 
     <main class="container my-1">
         <article>
             <header class="mb-5">
-                <span>November 2025</span>
+                <span>Dezember 2025</span>
                 <h1 class="display-5 mt-2">Datenaufbereitung</h1>        
             </header>
-            <section class="mb-5">
-                <h2>Herausforderungen und Lösungsansätze</h2>
-                <p class="lead">Wie werden 40 Filme mit Reviews systematisch erfasst und für die LLM-Analyse vorbereitet?</p>
-            </section>
-            <section class="mb-5">
-                <h2>Ausgangslage</h2>
-                <p>Die Grundlage dieses Projekts bilden 40 sorgfältig ausgewählte Filme aus dem Zeitraum 2010-2023. Die Auswahl erfolgt balanciert: Je 20 Filme, die den Bechdel-Test bestehen (Pass) und 20 Filme, die ihn nicht bestehen (Fail). Für jeden dieser Filme werden folgende Daten benötigt:</p>
-                <ul>
-                    <li><strong>Titel und Erscheinungsjahr</strong> – Eindeutige Identifikation</li>
-                    <li><strong>Bechdel-Test-Status</strong> – Pass oder Fail</li>
-                    <li><strong>Genre-Klassifikation</strong> – Action, Drama, Science-Fiction, Comedy etc.</li>
-                    <li><strong>Professionelle Filmkritiken</strong> – Critics Consensus von Rotten Tomatoes</li>
-                </ul>
-                <p>Die Herausforderung besteht darin, diese Daten systematisch zu erheben, zu strukturieren und für die spätere LLM-Analyse vorzubereiten.</p>
-            </section>
 
-            <section class="mb-5">
-                <h2>Herausforderung 1: Filmauswahl</h2>
-                <p><strong>Problem:</strong> Die Bechdel Test Database enthält tausende Filme. Nach welchen Kriterien erfolgt die Auswahl von genau 40 Filmen?</p>
-                
-                <h3 class="h5 mt-3">Lösungsansatz: Systematisches Auswahlverfahren</h3>
-                <p>Um Vergleichbarkeit und wissenschaftliche Validität zu gewährleisten, wurde folgendes Auswahlverfahren entwickelt:</p>
-                
-                <div class="card mb-4">
-                    <div class="card-body">
-                        <h4 class="h6 card-title">Auswahlkriterien</h4>
-                        <ol class="mb-0">
-                            <li><strong>Zeitliche Eingrenzung:</strong> 2010-2023
-                                <ul>
-                                    <li>Grund: Fokus auf aktuelle Kritikkultur</li>
-                                    <li>Vermeidung historischer Verzerrungen</li>
-                                </ul>
-                            </li>
-                            <li><strong>Balancierung nach Genre:</strong> Pro Kategorie (Pass/Fail) gleichmäßige Verteilung
-                                <ul>
-                                    <li>Beispiel: Je 5 Action-Filme in Pass und Fail</li>
-                                    <li>Genres: Action, Drama, Science-Fiction, Comedy</li>
-                                </ul>
-                            </li>
-                            <li><strong>Popularität:</strong> Mindestens 50 Reviews auf Rotten Tomatoes
-                                <ul>
-                                    <li>Sicherstellt aussagekräftigen Critics Consensus</li>
-                                    <li>Fokus auf professionell rezensierte Filme</li>
-                                </ul>
-                            </li>
-                            <li><strong>Eindeutigkeit:</strong> Nur Filme mit klarem Pass/Fail-Status
-                                <ul>
-                                    <li>Keine Grenzfälle oder kontroverse Bewertungen</li>
-                                    <li>Konsens in der Bechdel Test Database</li>
-                                </ul>
-                            </li>
-                        </ol>
+            <div id="markdown-content">
+                <!-- Markdown wird hier eingefügt -->
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Lädt...</span>
                     </div>
+                    <p class="mt-3 text-muted">Inhalt wird geladen...</p>
                 </div>
-
-                <h3 class="h5 mt-4">Beispiel: Zwei ausgewählte Filme</h3>
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="card border-success h-100">
-                            <div class="card-header bg-success text-white">
-                                <strong>PASS-Beispiel</strong>
-                            </div>
-                            <div class="card-body">
-                                <h5 class="card-title card-title-pass">
-                                    <a href="../films/pass/thunderbolts.html">Thunderbolts* (2025)</a>
-                                </h5>
-                                <ul class="small">
-                                    <li><strong>Genre:</strong> Action, Superhero</li>
-                                    <li><strong>Reviews:</strong> 150+ auf Rotten Tomatoes</li>
-                                    <li><strong>Bechdel-Status:</strong> Eindeutig Pass</li>
-                                    <li><strong>Begründung:</strong> Yelena Belova und Ava Starr haben mehrere Szenen über ihre Mission</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="card border-danger h-100">
-                            <div class="card-header bg-danger text-white">
-                                <strong>FAIL-Beispiel</strong>
-                            </div>
-                            <div class="card-body">
-                                <h6 class="card-title card-title-fail">
-                                    <a href="../films/fail/brave.html">Captain America: Brave New World(2025)</a>
-                                </h6>
-                                <ul class="small">
-                                    <li><strong>Genre:</strong> Action, Superhero</li>
-                                    <li><strong>Reviews:</strong> 200+ auf Rotten Tomatoes</li>
-                                    <li><strong>Bechdel-Status:</strong> Eindeutig Fail</li>
-                                    <li><strong>Begründung:</strong> Keine weiblichen Charaktere haben ein Gespräch miteinander</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="mb-5">
-                <h2>Herausforderung 2: Datenextraktion</h2>
-                <p><strong>Problem:</strong> Rotten Tomatoes erlaubt keine automatisierte API-Abfrage für Critics Consensus-Texte. Eine programmatische Lösung ist nicht möglich.</p>
-                
-                <h3 class="h5 mt-3">Lösungsansatz: Manuelle Extraktion mit strukturiertem Workflow</h3>
-                <p>Da keine technische Automatisierung möglich ist, wurde ein systematischer manueller Workflow entwickelt:</p>
-                
-                <div class="table-responsive">
-                    <table class="table table-bordered">
-                        <thead class="table-light">
-                            <tr>
-                                <th width="20%">Schritt</th>
-                                <th width="30%">Tool/Methode</th>
-                                <th width="50%">Output</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>1. Filmsuche</strong></td>
-                                <td>Bechdel Test Database durchsuchen</td>
-                                <td>Liste potentieller Kandidaten (100+ Filme)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>2. Verifizierung</strong></td>
-                                <td>Manuelle Prüfung + IMDb Cross-Check</td>
-                                <td>Bestätigte 40-Filme-Liste mit Metadaten</td>
-                            </tr>
-                            <tr>
-                                <td><strong>3. Review-Extraktion</strong></td>
-                                <td>Rotten Tomatoes: Critics Consensus kopieren</td>
-                                <td>Rohtexte der Kritiken</td>
-                            </tr>
-                            <tr>
-                                <td><strong>4. Datenstrukturierung</strong></td>
-                                <td>Eingabe in Google Sheets mit festen Spalten</td>
-                                <td>Strukturierte Tabelle (exportierbar als CSV)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>5. Qualitätskontrolle</strong></td>
-                                <td>Manuelle Prüfung auf Vollständigkeit und Konsistenz</td>
-                                <td>Finale, validierte Datenbasis für LLM-Analyse</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="alert alert-info mt-4">
-                    <strong>Wichtig:</strong> Der manuelle Prozess mag ineffizient wirken, bietet aber maximale Kontrolle über die Datenqualität. Fehlerhafte oder inkonsistente Reviews würden die LLM-Analyse direkt verfälschen.
-                </div>
-            </section>
-
-            <section class="mb-5">
-                <h2>Herausforderung 3: Konsistenz und Vergleichbarkeit</h2>
-                <p><strong>Problem:</strong> Verschiedene Filme haben unterschiedlich lange Critics Consensus-Texte. Manche sind prägnant (50 Wörter), andere ausführlich (200+ Wörter). Wie kann sichergestellt werden, dass diese Unterschiede die Analyse nicht verzerren?</p>
-                
-                <h3 class="h5 mt-3">Lösungsansatz: Standardisierung durch Metadaten</h3>
-                <p>Um Vergleichbarkeit zu gewährleisten, werden zusätzliche Metadaten erfasst:</p>
-                
-                <div class="table-responsive">
-                    <table class="table table-striped">
-                        <thead class="table-dark">
-                            <tr>
-                                <th>Metadatum</th>
-                                <th>Zweck</th>
-                                <th>Beispiel</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>Wortanzahl</strong></td>
-                                <td>Längenkontrolle</td>
-                                <td>87 Wörter</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Anzahl Reviews</strong></td>
-                                <td>Validierung der Popularität</td>
-                                <td>156 Reviews</td>
-                            </tr>
-                            <tr>
-                                <td><strong>RT Score</strong></td>
-                                <td>Qualitätsbewertung (kontrollvariable)</td>
-                                <td>78%</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <p>Diese zusätzlichen Daten erlauben es später, Korrelationen zu prüfen. Beispielsweise: Korreliert die Länge des Consensus mit dem Bechdel-Status? Gibt es Unterschiede zwischen hoch- und niedrig bewerteten Filmen?</p>
-            </section>
-
-            <section class="mb-5">
-                <h2>Google Sheets als Datenbasis</h2>
-                <p>Die finale Datenstruktur wird in Google Sheets verwaltet. Diese Wahl bietet mehrere Vorteile gegenüber lokalen Dateien oder Datenbanken:</p>
-                
-                <h3 class="h5 mt-3">Datenstruktur</h3>
-                <div class="table-responsive">
-                    <table class="table table-striped">
-                        <thead class="table-dark">
-                            <tr>
-                                <th>Spalte</th>
-                                <th>Datentyp</th>
-                                <th>Beispiel</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><code>Film_ID</code></td>
-                                <td>Integer</td>
-                                <td>001</td>
-                            </tr>
-                            <tr>
-                                <td><code>Titel</code></td>
-                                <td>String</td>
-                                <td>Thunderbolts*</td>
-                            </tr>
-                            <tr>
-                                <td><code>Jahr</code></td>
-                                <td>Integer</td>
-                                <td>2025</td>
-                            </tr>
-                            <tr>
-                                <td><code>Bechdel_Status</code></td>
-                                <td>Binary (Pass/Fail)</td>
-                                <td>Pass</td>
-                            </tr>
-                            <tr>
-                                <td><code>Genre</code></td>
-                                <td>String</td>
-                                <td>Action, Superhero</td>
-                            </tr>
-                            <tr>
-                                <td><code>Critics_Consensus</code></td>
-                                <td>Text (long)</td>
-                                <td>Marvel's latest assembles a compelling team...</td>
-                            </tr>
-                            <tr>
-                                <td><code>RT_Score</code></td>
-                                <td>Integer (0-100)</td>
-                                <td>78</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <h3 class="h5 mt-4">Vorteile dieser Struktur</h3>
-                <div class="row">
-                    <div class="col-md-6">
-                        <ul>
-                            <li><strong>Kollaborativ:</strong> Mehrere Personen können gleichzeitig erfassen und bearbeiten</li>
-                            <li><strong>Versioniert:</strong> Automatische Änderungshistorie durch Google</li>
-                        </ul>
-                    </div>
-                    <div class="col-md-6">
-                        <ul>
-                            <li><strong>Exportierbar:</strong> Als CSV für LLM-Processing oder weitere Analysen</li>
-                            <li><strong>Filterbar:</strong> Einfache Segmentierung nach Pass/Fail, Genre, Jahr</li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <div class="alert alert-warning mt-4">
-                    <strong>Zusätzliche Möglichkeit:</strong> Google Sheets kann über die API mit der Website verbunden werden, um dynamische Visualisierungen zu ermöglichen. Dies ist für spätere Projektphasen geplant.
-                </div>
-            </section>
-
-            <section class="mb-5">
-                <h2>Nächste Schritte</h2>
-                <p>Nach Abschluss der Datenaufbereitung folgt die eigentliche Analyse. Der geplante Workflow:</p>
-                
-                <div class="card">
-                    <div class="card-body">
-                        <ol class="mb-0">
-                            <li class="mb-2"><strong>Export als CSV:</strong> Tabelle aus Google Sheets exportieren für LLM-Batch-Processing</li>
-                            <li class="mb-2"><strong>Prompt Engineering:</strong> Entwicklung und Testing von Kategorisierungsprompts (siehe eigener Blog-Eintrag)</li>
-                            <li class="mb-2"><strong>Test-Run:</strong> LLM-Analyse an 5 Beispielfilmen durchführen und Ergebnisse validieren</li>
-                            <li class="mb-2"><strong>Iteration:</strong> Prompt-Optimierung basierend auf ersten Ergebnissen und Erkenntnissen</li>
-                            <li class="mb-0"><strong>Full Run:</strong> Analyse aller 40 Filme mit finalisierten Prompts</li>
-                        </ol>
-                    </div>
-                </div>
-            </section>
-
-            <section class="mb-5">
-                <h2>Kritische Reflexion</h2>
-                <p>Die manuelle Datenextraktion ist zeitintensiv und erscheint auf den ersten Blick ineffizient. Dennoch bietet sie wichtige Vorteile:</p>
-                
-                <div class="row">
-                    <div class="col-md-4">
-                        <div class="card bg-light h-100">
-                            <div class="card-body">
-                                <h5 class="card-title h6">Qualitätskontrolle</h5>
-                                <p class="card-text small">Jeder Film wird individuell geprüft. Fehler in der Bechdel-Datenbank können erkannt werden.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card bg-light h-100">
-                            <div class="card-body">
-                                <h5 class="card-title h6">Kontextverständnis</h5>
-                                <p class="card-text small">Durch manuelle Arbeit entsteht ein besseres Gefühl für die Daten und ihre Struktur.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card bg-light h-100">
-                            <div class="card-body">
-                                <h5 class="card-title h6">Transparenz</h5>
-                                <p class="card-text small">Auswahlkriterien sind dokumentierbar und nachvollziehbar – wichtig für wissenschaftliche Validität.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="alert alert-warning mt-4">
-                    <strong>Limitation:</strong> Für größere Studien (n > 100 Filme) wäre eine automatisierte Lösung erforderlich. Hier zeigt sich die Grenze des aktuellen Ansatzes. Eine mögliche Lösung wäre Web Scraping mit Python (BeautifulSoup), was jedoch rechtliche und ethische Fragen aufwirft.
-                </div>
-            </section>
-
-                <h3 class="h6">Zitiervorschlag (APA)</h3>
-                <p>Dobesberger, J. (2025, November). <i>Representation in Film Criticism.</i> https://github.com/juliad-g/Gender-Representation-in-Film.git</p>
-                <p><i>Autorin: Julia Dobesberger</i></p>
-                <p><i>Stand: November 2025</i></p>
+            </div>
         </article>
     </main>
 
     <div id="footer-placeholder"></div>
 
     <script>
-        fetch("../footer.html")
+        fetch("/footer.html")
             .then(res => res.text())
-            .then(html => document.getElementById("footer-placeholder").innerHTML = html);
+            .then(html => document.getElementById("footer-placeholder").innerHTML = html)
+            .catch(err => console.log('Footer konnte nicht geladen werden'));
+    </script>
+
+    <!-- Marked.js für Markdown-Parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script>
+        // Markdown-Datei laden und parsen
+        fetch('/fokus/datenaufbereitung.md')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Markdown-Datei konnte nicht geladen werden');
+                }
+                return response.text();
+            })
+            .then(markdown => {
+                // Markdown zu HTML konvertieren
+                const html = marked.parse(markdown);
+                document.getElementById('markdown-content').innerHTML = html;
+                
+                // Tabelle mit Bootstrap-Klassen versehen
+                const table = document.querySelector('#markdown-content table');
+                if (table) {
+                    table.classList.add('table', 'table-bordered', 'table-striped', 'table-hover');
+                    table.style.tableLayout = 'fixed';
+                }
+            })
+            .catch(error => {
+                document.getElementById('markdown-content').innerHTML = `
+                    <div class="alert alert-danger">
+                        <h4>❌ Fehler beim Laden</h4>
+                        <p>Die Markdown-Datei konnte nicht geladen werden.</p>
+                        <p class="mb-0"><small>Fehler: ${error.message}</small></p>
+                    </div>
+                `;
+                console.error('Error loading markdown:', error);
+            });
     </script>
 </body>
 </html>

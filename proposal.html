@@ -18,9 +18,11 @@
 
     <main class="container my-5">
         <section>
-            <h2>Proposal</h2>
-            <h3>Bechdel Test & Film Review Language: Gender Representation in Film Criticism</h3>
-            
+            <header class="mb-5">
+                <span>Dezember 2025</span>
+                <h1 class="display-5 mt-2">Proposal</h1>        
+                <h3>Bechdel Test & Film Review Language: Gender Representation in Film Criticism</h3>
+            </header>            
             <section class="intro mb-5">
                 <h1>Über diesen Blog</h1>
                 <p>Dieser Forschungsblog dokumentiert mein Projekt zur Analyse von Gender-Repräsentation in Filmkritiken. Ich untersuche, ob sich sprachliche Muster in professionellen Reviews systematisch unterscheiden – je nachdem, ob Filme den Bechdel-Test bestehen oder nicht.</p>
@@ -32,8 +34,6 @@
                 </ol>
                 <p>Klingt einfach? Ist es auch – und trotzdem fallen erstaunlich viele Blockbuster durch! 🤯</p>
                 
-                <h2 class="mb-3">🔍 Die große Frage</h2>
-                <p class="fs-5"><em>Schreiben professionelle Filmkritiker:innen unterschiedlich über Filme, je nachdem ob sie den Bechdel-Test bestehen oder nicht?</em></p>
                 <p>Fokussieren sich Reviews von Bechdel-Pass-Filmen mehr auf <strong>Charakterentwicklung und Dialoge</strong>, während Fail-Film-Reviews eher <strong>Action, Explosionen und visuelle Effekte</strong> in den Vordergrund stellen?</p>
             </section>
 
@@ -59,11 +59,7 @@
                                         <td><strong>Phase 1</strong></td>
                                         <td>
                                             <strong>Datensammlung & -aufbereitung</strong>
-                                            <ul class="small mb-0 mt-2">
-                                                <li>40 Filme auswählen (20 Pass / 20 Fail)</li>
-                                                <li>Critics Consensus von Rotten Tomatoes extrahieren</li>
-                                                <li>Datenstruktur in Google Sheets aufbauen</li>
-                                            </ul>
+                                            <ul class="small mb-0 mt-2">                                            </ul>
                                         </td>
                                         <td><span class="badge bg-success">Abgeschlossen</span></td>
                                     </tr>
@@ -142,7 +138,7 @@
                             <div class="col-md-6">
                                 <h4 class="h6 text-success">Quellen</h4>
                                 <ul>
-                                    <li><strong>Rotten Tomatoes</strong> – Critics Consensus Texte</li>
+                                    <li><strong>Bechdeltest Website</strong> – Kommentare</li>
                                     <li><strong>IMDb</strong> – Cross-Referenz für Film-Metadaten</li>
                                     <li><strong>GitHub</strong> – Versionskontrolle & Hosting</li>
                                 </ul>
@@ -165,9 +161,9 @@
                                 </h2>
                                 <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#challengesAccordion">
                                     <div class="accordion-body">
-                                        <p><strong>Problem:</strong> Rotten Tomatoes bietet keine öffentliche API für Critics Consensus.</p>
-                                        <p><strong>Lösung:</strong> Systematischer manueller Workflow mit strukturierter Dokumentation. Zeitintensiv, aber qualitativ hochwertig.</p>
-                                        <p class="mb-0"><strong>Risiko:</strong> Skalierbarkeit begrenzt auf ~40-50 Filme.</p>
+                                        <p><strong>Problem:</strong> Gibt es genügend Kommentare auf der Bechdeltest Website, um eine Analyse durchzuführen?</p>
+                                        <p><strong>Lösung:</strong> Python Script scraper sucht die Kommentare heraus und LLMs analysieren diese.</p>
+                                        <p class="mb-0"><strong>Risiko:</strong> Manche Filme haben mehr Kommentare als andere.</p>
                                     </div>
                                 </div>
                             </div>
@@ -246,7 +242,13 @@
                     <li><a href="/fokus/visualisierung.html">Visualisierung</a></li> (coming soon)
                 </ul>
             </section>
-        </section>
+            <a href="img/Proposal_Dobesberger.pdf" class="btn btn-primary" download>📥 Proposal als PDF herunterladen</a>
+            <img src="/img/Proposal_Dobesberger.pdf" 
+                             alt="Thunderbolts Movie Poster" 
+                             class="img-fluid rounded shadow" 
+                             style="max-width: 100%; height: auto;">
+                    </div>
+            </section>
     </main>
 
     <div id="footer-placeholder"></div>

@@ -1,0 +1,21 @@
+============================================================
+BECHDEL TEST COMMENTS - SEMANTIC ANALYSIS SUMMARY
+============================================================
+
+Total Comments Analyzed: 12
+Date of Analysis: 2025-12-08 20:13:41
+Source URL: https://bechdeltest.com/view/1234
+
+SENTIMENT DISTRIBUTION:
+----------------------------------------
+  Positive: 4 (33.3%)
+  Neutral: 6 (50.0%)
+  Negative: 2 (16.7%)
+
+AVERAGE STATISTICS:
+----------------------------------------
+  Average Polarity: 0.039
+  Average Subjectivity: 0.382
+  Average Word Count: 56.1
+
+============================================================
